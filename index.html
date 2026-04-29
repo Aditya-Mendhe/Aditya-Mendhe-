@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aditya Mendhe Portfolio</title>
+
+<style>
+:root {
+    --card-bg: rgba(255,255,255,0.5);
+    --primary: #111;
+    --text: #111;
+    --text-dim: #444;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--text);
+    overflow: hidden;
+    height: 100vh;
+
+    background: linear-gradient(
+        rgba(255,255,255,0.15),
+        rgba(255,255,255,0.35)
+    ),
+    url("https://static.vecteezy.com/system/resources/previews/034/416/392/non_2x/day-landscape-sky-clouds-clean-style-anime-background-design-vector.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* LIVE ZOOM */
+body::after {
+    content: "";
+    position: fixed;
+    inset: -10%;
+    background: inherit;
+    z-index: -2;
+    animation: zoom 35s infinite alternate ease-in-out;
+}
+
+@keyframes zoom {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.06); }
+}
+
+/* 🔥 SIDE WHEEL NAV */
+nav {
+    position: fixed;
+    top: 50%;
+    left: 30px;
+    transform: translateY(-50%);
+    
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    padding: 20px 10px;
+    border-radius: 50px;
+
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(10px);
+
+    border: 1.5px solid rgba(0,0,0,0.2);
+    z-index: 1000;
+}
+
+/* CIRCLE BUTTONS */
+nav a {
+    width: 50px;
+    height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    font-size: 0.7rem;
+    text-align: center;
+
+    background: rgba(255,255,255,0.5);
+    border: 1px solid rgba(0,0,0,0.2);
+
+    color: var(--text-dim);
+    transition: 0.3s;
+}
+
+/* EXPAND ON HOVER */
+nav a:hover {
+    width: 120px;
+    border-radius: 30px;
+    color: black;
+    background: rgba(255,255,255,0.8);
+}
+
+/* ACTIVE */
+nav a.active {
+    border: 1px solid black;
+    color: black;
+}
+
+/* CLICK */
+nav a:active {
+    transform: scale(0.9);
+}
+
+/* PAGE */
+.page {
+    display: none;
+    height: 100vh;
+    padding: 0 8%;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 0.5s;
+}
+
+.page.active {
+    display: flex;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* HERO */
+.hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.hero-img {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid rgba(0,0,0,0.6);
+    margin-bottom: 20px;
+}
+
+.hero-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+h1 {
+    font-size: 3.5rem;
+}
+
+p {
+    color: var(--text-dim);
+}
+
+/* GRID */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 25px;
+    width: 100%;
+}
+
+/* CARDS */
+.card {
+    position: relative;
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 25px;
+    border: 1.5px solid rgba(0,0,0,0.2);
+    backdrop-filter: blur(8px);
+    transition: 0.25s;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: black;
+}
+
+.card:active {
+    transform: scale(0.96);
+}
+
+/* RIPPLE */
+.card::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 0;
+    background: rgba(0,0,0,0.1);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.card:active::after {
+    width: 300px;
+    height: 300px;
+    transition: 0.4s;
+}
+
+/* MODAL */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(255,255,255,0.85);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.modal-content {
+    width: 90%;
+    height: 80vh;
+    background: white;
+    display: flex;
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.modal-viewer { flex: 2; background: #000; }
+
+iframe { width:100%; height:100%; }
+.modal-img-full { width:100%; height:100%; object-fit:contain; }
+
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    border: none;
+    background: black;
+    color: white;
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* MOBILE */
+@media(max-width:1000px){
+    .grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<a onclick="showPage('home')" id="nav-home" class="active">Home</a>
+<a onclick="showPage('about')" id="nav-about">About</a>
+<a onclick="showPage('projects')" id="nav-projects">Projects</a>
+<a onclick="showPage('contact')" id="nav-contact">Contact</a>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="page active">
+<div class="hero">
+<div class="hero-img">
+<img src="https://i.postimg.cc/y8jf6LWG/Whats-App-Image-2026-03-21-at-6-23-19-PM.jpg">
+</div>
+<h1>Aditya Mendhe</h1>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="page">
+<div class="grid">
+<div class="card"><h3>Skills</h3><p>Python, C++, Tableau</p></div>
+<div class="card"><h3>Mission</h3><p>Accessible education systems</p></div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="page">
+<div class="grid">
+
+<div class="card" onclick="openModal('dt-modal')" style="cursor:pointer;">
+<h3>Ed-Tech Scoreboard</h3>
+<p>Click to interact</p>
+</div>
+
+<div class="card" onclick="openModal('hw-modal')" style="cursor:pointer;">
+<h3>Projectile Launcher</h3>
+<p>View build</p>
+</div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="page">
+<div class="grid">
+<a href="mailto:adityapokemon45@gmail.com" class="card">Email</a>
+<a href="https://linkedin.com" target="_blank" class="card">LinkedIn</a>
+</div>
+</section>
+
+<!-- MODALS -->
+<div id="dt-modal" class="modal-overlay" onclick="closeModal('dt-modal')">
+<div class="modal-content" onclick="event.stopPropagation()">
+<button class="close-btn" onclick="closeModal('dt-modal')">X</button>
+<div class="modal-viewer">
+<iframe src="https://adityadtmit.lovable.app/scoreboard"></iframe>
+</div>
+</div>
+</div>
+
+<div id="hw-modal" class="modal-overlay" onclick="closeModal('hw-modal')">
+<div class="modal-content" onclick="event.stopPropagation()">
+<button class="close-btn" onclick="closeModal('hw-modal')">X</button>
+<div class="modal-viewer">
+<img src="https://i.ibb.co/4ydjyRd/projectile-launcher.jpg" class="modal-img-full">
+</div>
+</div>
+</div>
+
+<script>
+function showPage(pageId){
+document.querySelectorAll('.page').forEach(p=>{
+p.style.display='none';
+p.classList.remove('active');
+});
+document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
+
+const s=document.getElementById(pageId);
+s.style.display='flex';
+setTimeout(()=>{
+s.classList.add('active');
+document.getElementById('nav-'+pageId).classList.add('active');
+},50);
+}
+
+function openModal(id){
+document.getElementById(id).style.display='flex';
+}
+
+function closeModal(id){
+document.getElementById(id).style.display='none';
+}
+</script>
+
+</body>
+</html>
